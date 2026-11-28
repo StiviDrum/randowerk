@@ -1,0 +1,14 @@
+pick:
+  fields:
+    list:
+      required: true
+      example: beleidigung
+      selector:
+        text:
+    count:
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 10
+          mode: box

@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check versions match tag
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          test "$(jq -r .version custom_components/randowerk/manifest.json)" = "$tag"
+      - name: Zip integration
+        run: |
+          cd custom_components/randowerk
+          zip -r "$GITHUB_WORKSPACE/randowerk.zip" . -x "__pycache__/*" "*/__pycache__/*"
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: randowerk.zip
+          # Regular versions are never pre-releases (HACS would offer commits
+          # instead of versions). Only beta tags with a dash (v0.12.0-beta.1)
+          # are pre-releases, opt-in via "show beta versions" in HACS.
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          make_latest: ${{ !contains(github.ref_name, '-') }}
+          generate_release_notes: true

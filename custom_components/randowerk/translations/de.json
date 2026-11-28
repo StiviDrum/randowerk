@@ -1,0 +1,106 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Randowerk",
+        "description": "Randowerk verwaltet Wortlisten und liefert einen zufälligen Eintrag, zum Beispiel als Variable in Läutwerk-Texten. Mit dem Haken startest du mit zwei Beispiel-Listen (beleidigung und fluch); du kannst sie später unter Konfigurieren ändern.",
+        "data": {
+          "examples": "Beispiel-Listen anlegen"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Randowerk ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Wortlisten",
+        "description": "Verwalte deine Listen. Jede Liste wird zu einer Variable für Läutwerk-Texte.",
+        "menu_options": {
+          "add_list": "Liste hinzufügen",
+          "edit_list": "Liste bearbeiten",
+          "delete_list": "Liste löschen"
+        }
+      },
+      "add_list": {
+        "title": "Liste hinzufügen",
+        "description": "Der Variablenname wird in Läutwerk-Texten in geschweifte Klammern gesetzt, zum Beispiel {example}. Erlaubt: Kleinbuchstaben a-z, Ziffern und Unterstrich, beginnend mit einem Buchstaben.",
+        "data": {
+          "name": "Variablenname",
+          "description": "Beschreibung",
+          "words": "Wörter (eines pro Zeile)",
+          "no_repeat": "Nicht zweimal hintereinander dasselbe"
+        },
+        "data_description": {
+          "words": "Mindestens zwei Einträge; leere Zeilen werden ignoriert."
+        }
+      },
+      "edit_list": {
+        "title": "Liste wählen",
+        "data": {
+          "name": "Variablenname"
+        }
+      },
+      "edit_form": {
+        "title": "Liste bearbeiten",
+        "description": "In Läutwerk-Texten setzt du diese Liste als {name} in geschweiften Klammern ein (zum Beispiel {example} bei einer Liste dieses Namens).",
+        "data": {
+          "description": "Beschreibung",
+          "words": "Wörter (eines pro Zeile)",
+          "no_repeat": "Nicht zweimal hintereinander dasselbe"
+        },
+        "data_description": {
+          "words": "Mindestens zwei Einträge; leere Zeilen werden ignoriert."
+        }
+      },
+      "delete_list": {
+        "title": "Liste wählen",
+        "data": {
+          "name": "Variablenname"
+        }
+      },
+      "delete_confirm": {
+        "title": "Liste löschen?",
+        "description": "Liste {name} löschen? Läutwerk-Texte, die sie noch verwenden, zeigen dann den Platzhalter unverändert an.",
+        "data": {
+          "confirm": "Ja, löschen"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Nur Kleinbuchstaben a-z, Ziffern und Unterstrich, beginnend mit einem Buchstaben.",
+      "reserved_name": "Dieser Name wird schon von einer Läutwerk-Variable verwendet (titel, rest, beschreibung, ort, kalender, wann, datum, uhrzeit, person, seit, zustaendig, nr, stufe). Wähle einen anderen.",
+      "name_exists": "Eine Liste mit diesem Namen gibt es schon.",
+      "too_few_words": "Gib mindestens zwei verschiedene Wörter ein."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Randowerk ist nicht eingerichtet."
+    },
+    "unknown_list": {
+      "message": "Unbekannte Liste {list}. Vorhandene Listen: {lists}."
+    },
+    "count_too_high": {
+      "message": "Die Liste {list} hat weniger Einträge als angefordert."
+    }
+  },
+  "services": {
+    "pick": {
+      "name": "Zufälligen Eintrag ziehen",
+      "description": "Liefert einen zufälligen Eintrag einer Randowerk-Wortliste als Antwortdaten: value (ein Wort) und values (Liste verschiedener Wörter). Mit return_response bzw. response_variable aufrufen. Bei unbekannten Listennamen kommt ein Fehler, der die vorhandenen Listen nennt.",
+      "fields": {
+        "list": {
+          "name": "Liste",
+          "description": "Name der Liste (der Variablenname, zum Beispiel beleidigung)."
+        },
+        "count": {
+          "name": "Anzahl",
+          "description": "Wie viele verschiedene Einträge geliefert werden, 1 bis 10 (Standard 1)."
+        }
+      }
+    }
+  }
+}

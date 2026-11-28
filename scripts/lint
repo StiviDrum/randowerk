@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Format + lint (changes files).
+set -e
+source "$(dirname "$0")/_venv"
+ruff format .
+ruff check . --fix

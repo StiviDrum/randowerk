@@ -1,0 +1,106 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Randowerk",
+        "description": "Randowerk keeps word lists and returns a random entry, for example as a variable in Läutwerk texts. Tick the box to start with two example lists (beleidigung and fluch); you can change them later under Configure.",
+        "data": {
+          "examples": "Create example lists"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Randowerk is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Word lists",
+        "description": "Manage your lists. Each list becomes a variable for Läutwerk texts.",
+        "menu_options": {
+          "add_list": "Add list",
+          "edit_list": "Edit list",
+          "delete_list": "Delete list"
+        }
+      },
+      "add_list": {
+        "title": "Add list",
+        "description": "The variable name is written in curly braces in Läutwerk texts, for example {example}. Allowed: lowercase letters a-z, digits and underscore, starting with a letter.",
+        "data": {
+          "name": "Variable name",
+          "description": "Description",
+          "words": "Words (one per line)",
+          "no_repeat": "Do not repeat the same word twice in a row"
+        },
+        "data_description": {
+          "words": "At least two entries; empty lines are ignored."
+        }
+      },
+      "edit_list": {
+        "title": "Choose list",
+        "data": {
+          "name": "Variable name"
+        }
+      },
+      "edit_form": {
+        "title": "Edit list",
+        "description": "In Läutwerk texts, insert this list as {name} in curly braces (for example {example} for a list of that name).",
+        "data": {
+          "description": "Description",
+          "words": "Words (one per line)",
+          "no_repeat": "Do not repeat the same word twice in a row"
+        },
+        "data_description": {
+          "words": "At least two entries; empty lines are ignored."
+        }
+      },
+      "delete_list": {
+        "title": "Choose list",
+        "data": {
+          "name": "Variable name"
+        }
+      },
+      "delete_confirm": {
+        "title": "Delete list?",
+        "description": "Delete the list {name}? Läutwerk texts that still use it will show the placeholder unchanged.",
+        "data": {
+          "confirm": "Yes, delete it"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Use lowercase letters a-z, digits and underscore, starting with a letter.",
+      "reserved_name": "This name is already used by a Läutwerk variable (titel, rest, beschreibung, ort, kalender, wann, datum, uhrzeit, person, seit, zustaendig, nr, stufe). Choose another one.",
+      "name_exists": "A list with this name already exists.",
+      "too_few_words": "Enter at least two different words."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Randowerk is not set up."
+    },
+    "unknown_list": {
+      "message": "Unknown list {list}. Available lists: {lists}."
+    },
+    "count_too_high": {
+      "message": "The list {list} has fewer entries than requested."
+    }
+  },
+  "services": {
+    "pick": {
+      "name": "Pick a random entry",
+      "description": "Returns a random entry of one of the Randowerk word lists as response data: value (one word) and values (list of distinct words). Call it with return_response or response_variable. Unknown list names raise an error that names the available lists.",
+      "fields": {
+        "list": {
+          "name": "List",
+          "description": "Name of the list (the variable name, for example beleidigung)."
+        },
+        "count": {
+          "name": "Count",
+          "description": "How many distinct entries to return, 1 to 10 (default 1)."
+        }
+      }
+    }
+  }
+}

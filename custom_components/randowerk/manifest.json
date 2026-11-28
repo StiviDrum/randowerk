@@ -1,0 +1,18 @@
+{
+  "domain": "randowerk",
+  "name": "Randowerk",
+  "after_dependencies": [
+    "laeutwerk"
+  ],
+  "codeowners": [
+    "@StiviDrum"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/StiviDrum/randowerk",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/StiviDrum/randowerk/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

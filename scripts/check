@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Read-only checks: format check, lint, tests.
+set -e
+source "$(dirname "$0")/_venv"
+ruff format --check .
+ruff check .
+python -m pytest -q "$@"
