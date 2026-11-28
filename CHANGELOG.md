@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-beta.2 (beta)
+
+### Fixed
+- Example lists get German descriptions when Home Assistant runs in German.
+- "Himmel, Arsch und Zwirn" is one entry again.
+
 ## 0.1.0-beta.1 (beta)
 
 - First release: word lists with a list manager (options flow), example lists `beleidigung` and `fluch`.
