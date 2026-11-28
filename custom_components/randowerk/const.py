@@ -40,6 +40,7 @@ NAME_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 EXAMPLE_LISTS: dict[str, dict] = {
     "beleidigung": {
         CONF_DESCRIPTION: "Mild insults",
+        "description_de": "Harmlose Beleidigungen",
         CONF_WORDS: [
             "Pfeife",
             "Schnarchnase",
@@ -56,11 +57,11 @@ EXAMPLE_LISTS: dict[str, dict] = {
     },
     "fluch": {
         CONF_DESCRIPTION: "Mild curses",
+        "description_de": "Harmlose Flüche",
         CONF_WORDS: [
             "Herrgott nochmal",
             "Kruzifix",
-            "Himmel",
-            "Arsch und Zwirn",
+            "Himmel, Arsch und Zwirn",
             "Verflixt und zugenäht",
             "Potz Blitz",
             "Sapperlot",

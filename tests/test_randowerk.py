@@ -49,7 +49,7 @@ async def test_config_flow(hass: HomeAssistant, examples: bool, expected: int):
     assert len(result["options"]["lists"]) == expected
     if examples:
         assert len(result["options"]["lists"]["beleidigung"]["words"]) == 10
-        assert len(result["options"]["lists"]["fluch"]["words"]) == 7
+        assert len(result["options"]["lists"]["fluch"]["words"]) == 6
 
 
 async def test_single_instance(hass: HomeAssistant):

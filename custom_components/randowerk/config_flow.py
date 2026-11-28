@@ -99,7 +99,13 @@ class RandowerkConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             lists = (
                 {
-                    name: {**data, CONF_WORDS: list(data[CONF_WORDS])}
+                    name: {
+                        **{k: v for k, v in data.items() if k != "description_de"},
+                        CONF_DESCRIPTION: data["description_de"]
+                        if (self.hass.config.language or "").startswith("de")
+                        else data[CONF_DESCRIPTION],
+                        CONF_WORDS: list(data[CONF_WORDS]),
+                    }
                     for name, data in EXAMPLE_LISTS.items()
                 }
                 if user_input[CONF_EXAMPLES]
