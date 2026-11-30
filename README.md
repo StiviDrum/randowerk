@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/readme-logo-dark.png">
+    <img src="docs/brand/readme-logo-light.png" alt="Randowerk" width="420">
+  </picture>
+</p>
+
 # Randowerk
 
 Randowerk is a Home Assistant integration that keeps **word lists** and returns a **random entry**. It is made for [Läutwerk](https://github.com/StiviDrum/laeutwerk) push and announcement texts (for example `{beleidigung}`), but works in any automation too.

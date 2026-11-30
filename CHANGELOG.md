@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Brand icon and logo in `custom_components/randowerk/brand/` (Home Assistant shows the local branding of custom integrations) and as README header (light and dark).
+- GitHub social preview image and brand notes in `docs/brand/`.
+
 ## 0.1.0-beta.2 (beta)
 
 ### Fixed
